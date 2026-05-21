@@ -12,7 +12,7 @@ st.write("Upload an Image or a Video to detect people with and without masks.")
 
 # --- Load the Trained YOLOv8 Model ---
 # --- Load the Trained YOLOv8 Model ---
-# FIX: Hum ne @st.cache_resource hata dia taakay yeh bilkul fresh file read kray
+
 def load_yolo_model():
     model_path = 'yolov8n.pt' 
     if os.path.exists(model_path):
@@ -52,7 +52,7 @@ if model is not None:
         if uploaded_video is not None:
             st.write("Processing Uploaded Video Direct from Memory...")
             
-            # Video bytes ko temporary buffer mein write krna bina disk par permanent save kiye
+           
             video_bytes = uploaded_video.read()
             buffer_path = "temp_video_buffer.mp4"
             
@@ -72,20 +72,20 @@ if model is not None:
                 if not ret:
                     break  # Video khatam ho gayi
                 
-                # YOLOv8 live frame par prediction kray ga
+                
                 results = model.predict(source=frame, conf=0.5, verbose=False)
                 res_plotted = results[0].plot()
                 
                 # Convert BGR to RGB for Streamlit display
                 res_rgb = cv2.cvtColor(res_plotted, cv2.COLOR_BGR2RGB)
                 
-                # Live image placeholder ko naye frame se update krna
+              
                 frame_placeholder.image(res_rgb, channels="RGB", use_container_width=True)
             
             # Video stream close krna
             vf.release()
             
-            # Processing khatam hotay hi temporary buffer ko memory se delete krna
+        
             if os.path.exists(buffer_path):
                 os.remove(buffer_path)
                 
