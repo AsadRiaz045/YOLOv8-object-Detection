@@ -1,0 +1,11 @@
+
+path: /content/drive/MyDrive/Yolov3/dataset  # Dataset root directory
+train: images/train        # Relative path to train images
+val: images/valid          # Relative path to validation images
+test: images/test          # Relative path to test images (optional)
+
+# number of classes
+nc: 2
+
+# class names
+names: ['no_mask', 'mask']

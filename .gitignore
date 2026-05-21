@@ -1,0 +1,4 @@
+venv/
+*.pt
+__pycache__/
+temp_video_buffer.mp4
